@@ -12,6 +12,9 @@ const strengthLabel = document.getElementById("strength-label");
 const strengthBar = document.getElementById("strength-bar");
 const warningMsg = document.getElementById("warning-msg");
 const generateBtn = document.getElementById("generate-btn");
+const historyPanel = document.getElementById("history-panel");
+const historyList = document.getElementById("history-list");
+const clearHistoryBtn = document.getElementById("clear-history-btn");
 
 const ruleCheckboxes = [
   uppercaseCheckbox,
@@ -54,6 +57,44 @@ function validateRules() {
   }
 
   return hasActiveRule;
+}
+
+function renderHistory() {
+  historyList.innerHTML = "";
+  historyPanel.classList.toggle("hidden", passwordHistory.length === 0);
+
+  passwordHistory.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = "history-item";
+
+    const span = document.createElement("span");
+    span.className = "history-text";
+    span.textContent = item;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "history-copy-btn";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(item);
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.textContent = "Copy";
+      }, 1200);
+    });
+
+    li.append(span, btn);
+    historyList.appendChild(li);
+  });
+}
+
+function addToHistory(password) {
+  if (!password) return;
+  passwordHistory = [password, ...passwordHistory.filter((p) => p !== password)].slice(
+    0,
+    MAX_HISTORY
+  );
+  renderHistory();
 }
 
 function handleGenerate() {
