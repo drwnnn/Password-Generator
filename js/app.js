@@ -7,6 +7,7 @@ const lowercaseCheckbox = document.getElementById("include-lowercase");
 const numbersCheckbox = document.getElementById("include-numbers");
 const symbolsCheckbox = document.getElementById("include-symbols");
 const excludeAmbiguousCheckbox = document.getElementById("exclude-ambiguous");
+const excludeCharsInput = document.getElementById("exclude-chars");
 const warningMsg = document.getElementById("warning-msg");
 const generateBtn = document.getElementById("generate-btn");
 
@@ -26,7 +27,8 @@ function getGeneratorOptions() {
     lowercase: lowercaseCheckbox.checked,
     numbers: numbersCheckbox.checked,
     symbols: symbolsCheckbox.checked,
-    excludeAmbiguous: excludeAmbiguousCheckbox.checked
+    excludeAmbiguous: excludeAmbiguousCheckbox.checked,
+    excludedChars: excludeCharsInput.value
   };
 }
 
@@ -47,7 +49,18 @@ function handleGenerate() {
   if (!validateRules()) return;
 
   const options = getGeneratorOptions();
-  passwordOutput.value = generatePassword(options);
+  const password = generatePassword(options);
+
+  if (!password) {
+    passwordOutput.value = "";
+    warningMsg.textContent = "All characters in selected rules were excluded.";
+    warningMsg.classList.remove("hidden");
+    return;
+  }
+
+  warningMsg.textContent = "Select at least one character rule.";
+  warningMsg.classList.add("hidden");
+  passwordOutput.value = password;
 }
 
 async function handleCopy() {
