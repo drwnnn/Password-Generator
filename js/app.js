@@ -1,4 +1,5 @@
 const passwordOutput = document.getElementById("password-output");
+const copyBtn = document.getElementById("copy-btn");
 const lengthSlider = document.getElementById("length-slider");
 const lengthValue = document.getElementById("length-value");
 const uppercaseCheckbox = document.getElementById("include-uppercase");
@@ -14,6 +15,8 @@ const ruleCheckboxes = [
   numbersCheckbox,
   symbolsCheckbox
 ];
+
+let copyTimeout;
 
 function getGeneratorOptions() {
   return {
@@ -45,6 +48,19 @@ function handleGenerate() {
   passwordOutput.value = generatePassword(options);
 }
 
+async function handleCopy() {
+  const password = passwordOutput.value;
+  if (!password) return;
+
+  await navigator.clipboard.writeText(password);
+
+  copyBtn.textContent = "Copied!";
+  clearTimeout(copyTimeout);
+  copyTimeout = setTimeout(() => {
+    copyBtn.textContent = "Copy";
+  }, 1500);
+}
+
 lengthSlider.addEventListener("input", () => {
   lengthValue.textContent = lengthSlider.value;
 });
@@ -54,5 +70,6 @@ ruleCheckboxes.forEach((checkbox) => {
 });
 
 generateBtn.addEventListener("click", handleGenerate);
+copyBtn.addEventListener("click", handleCopy);
 
-handleGenerate(); 
+handleGenerate();
