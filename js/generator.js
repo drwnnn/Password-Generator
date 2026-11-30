@@ -15,13 +15,20 @@ function generatePassword(options) {
   const activePools = getActivePools(options);
   if (activePools.length === 0) return "";
 
-  const combinedPool = activePools.join("");
-  let password = "";
+  const passwordChars = [];
 
-  for (let i = 0; i < options.length; i++) {
-    const randomIndex = getSecureRandomInt(combinedPool.length);
-    password += combinedPool[randomIndex];
+  for (const pool of activePools) {
+    if (passwordChars.length < options.length) {
+      const randomIndex = getSecureRandomInt(pool.length);
+      passwordChars.push(pool[randomIndex]);
+    }
   }
 
-  return password;
+  const combinedPool = activePools.join("");
+  while (passwordChars.length < options.length) {
+    const randomIndex = getSecureRandomInt(combinedPool.length);
+    passwordChars.push(combinedPool[randomIndex]);
+  }
+
+  return passwordChars.join("");
 }
