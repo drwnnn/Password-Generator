@@ -8,6 +8,8 @@ const numbersCheckbox = document.getElementById("include-numbers");
 const symbolsCheckbox = document.getElementById("include-symbols");
 const excludeAmbiguousCheckbox = document.getElementById("exclude-ambiguous");
 const excludeCharsInput = document.getElementById("exclude-chars");
+const strengthLabel = document.getElementById("strength-label");
+const strengthBar = document.getElementById("strength-bar");
 const warningMsg = document.getElementById("warning-msg");
 const generateBtn = document.getElementById("generate-btn");
 
@@ -32,6 +34,14 @@ function getGeneratorOptions() {
   };
 }
 
+function updateStrengthUI(password, options) {
+  const result = calculateStrength(password, options);
+  strengthLabel.textContent = result.label;
+  strengthLabel.className = result.level;
+  strengthBar.style.width = `${result.percent}%`;
+  strengthBar.className = `strength-bar ${result.level}`;
+}
+
 function validateRules() {
   const hasActiveRule = ruleCheckboxes.some((checkbox) => checkbox.checked);
 
@@ -40,6 +50,7 @@ function validateRules() {
 
   if (!hasActiveRule) {
     passwordOutput.value = "";
+    updateStrengthUI("", getGeneratorOptions());
   }
 
   return hasActiveRule;
@@ -55,12 +66,14 @@ function handleGenerate() {
     passwordOutput.value = "";
     warningMsg.textContent = "All characters in selected rules were excluded.";
     warningMsg.classList.remove("hidden");
+    updateStrengthUI("", options);
     return;
   }
 
   warningMsg.textContent = "Select at least one character rule.";
   warningMsg.classList.add("hidden");
   passwordOutput.value = password;
+  updateStrengthUI(password, options);
 }
 
 async function handleCopy() {
