@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Password Generator</title>
- 
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <main class="card">
+    <main class="card">
     <h1>Password Generator</h1>
 
     <section class="output-group" aria-label="Generated password">
@@ -16,49 +17,50 @@
         placeholder="P4ssw0rd!"
         aria-label="Generated password"
       />
-      <button type="button" id="copy-btn">Copy</button>
+        <button type="button" id="copy-btn">Copy</button>
     </section>
 
     <section class="controls" aria-label="Password rules">
-      <div class="control-group">
-        <div class="range-header">
+        <div class="control-group">
+            <div class="range-header">
           <label for="length-slider">Character Length</label>
           <span id="length-value">16</span>
-        </div>
+            </div>
         <input type="range" id="length-slider" min="6" max="32" value="16" />
-      </div>
+        </div>
 
-      <div class="checkbox-list">
+        <div class="checkbox-list">
+            <label class="checkbox-item">
+            <input type="checkbox" id="include-uppercase" checked />
+            <span>Include Uppercase Letters (A–Z)</span>
+            </label>
+
         <label class="checkbox-item">
-          <input type="checkbox" id="include-uppercase" checked />
-          <span>Include Uppercase Letters (A–Z)</span>
+            <input type="checkbox" id="include-lowercase" checked />
+            <span>Include Lowercase Letters (a–z)</span>
         </label>
 
         <label class="checkbox-item">
-          <input type="checkbox" id="include-lowercase" checked />
-          <span>Include Lowercase Letters (a–z)</span>
+            <input type="checkbox" id="include-numbers" checked />
+            <span>Include Numbers (0–9)</span>
         </label>
 
         <label class="checkbox-item">
-          <input type="checkbox" id="include-numbers" checked />
-          <span>Include Numbers (0–9)</span>
+            <input type="checkbox" id="include-symbols" checked />
+            <span>Include Symbols (!@#$%^&amp;*)</span>
         </label>
+        </div>
 
-        <label class="checkbox-item">
-          <input type="checkbox" id="include-symbols" checked />
-          <span>Include Symbols (!@#$%^&amp;*)</span>
-        </label>
-      </div>
-
-      <p id="warning-msg" class="warning hidden" role="alert">
+    <p id="warning-msg" class="warning hidden" role="alert">
         Select at least one character rule.
-      </p>
+    </p>
 
-      <button type="button" id="generate-btn" class="primary-btn">
+        <button type="button" id="generate-btn" class="primary-btn">
         Generate Password
-      </button>
+        </button>
     </section>
-  </main>
+    </main>
 
+    <script src="js/charsets.js"></script> 
 </body>
 </html>
