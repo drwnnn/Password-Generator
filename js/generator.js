@@ -11,6 +11,17 @@ function getSecureRandomInt(max) {
   return randomValue % max;
 }
 
+function shuffleArray(items) {
+  const copy = [...items];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = getSecureRandomInt(i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
 function generatePassword(options) {
   const activePools = getActivePools(options);
   if (activePools.length === 0) return "";
@@ -30,5 +41,5 @@ function generatePassword(options) {
     passwordChars.push(combinedPool[randomIndex]);
   }
 
-  return passwordChars.join("");
+  return shuffleArray(passwordChars).join("");
 }
