@@ -6,6 +6,7 @@ const uppercaseCheckbox = document.getElementById("include-uppercase");
 const lowercaseCheckbox = document.getElementById("include-lowercase");
 const numbersCheckbox = document.getElementById("include-numbers");
 const symbolsCheckbox = document.getElementById("include-symbols");
+const excludeAmbiguousCheckbox = document.getElementById("exclude-ambiguous");
 const warningMsg = document.getElementById("warning-msg");
 const generateBtn = document.getElementById("generate-btn");
 
@@ -24,7 +25,8 @@ function getGeneratorOptions() {
     uppercase: uppercaseCheckbox.checked,
     lowercase: lowercaseCheckbox.checked,
     numbers: numbersCheckbox.checked,
-    symbols: symbolsCheckbox.checked
+    symbols: symbolsCheckbox.checked,
+    excludeAmbiguous: excludeAmbiguousCheckbox.checked
   };
 }
 

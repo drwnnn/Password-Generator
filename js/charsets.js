@@ -5,6 +5,8 @@ const CHAR_SETS = {
   symbols: "!@#$%^&*()_+-=[]{}|;:,.<>?"
 };
 
+const AMBIGUOUS_PATTERN = /[0Ol1I]/g;
+
 function getActivePools(options) {
   const pools = [];
 
@@ -13,5 +15,11 @@ function getActivePools(options) {
   if (options.numbers) pools.push(CHAR_SETS.numbers);
   if (options.symbols) pools.push(CHAR_SETS.symbols);
 
-  return pools;
+  if (!options.excludeAmbiguous) {
+    return pools;
+  }
+
+  return pools
+    .map((pool) => pool.replace(AMBIGUOUS_PATTERN, ""))
+    .filter((pool) => pool.length > 0);
 }
